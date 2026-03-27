@@ -1,70 +1,79 @@
-# Getting Started with Create React App
+# Critical State
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+An educational card game built with React that uses a local AI (via Ollama) to act as an opponent. The game tests knowledge of critical medical conditions.
 
-## Available Scripts
+---
 
-In the project directory, you can run:
+## Prerequisites
 
-### `npm start`
+Before you start, make sure you have the following installed:
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+- [Node.js](https://nodejs.org/) (v16 or higher recommended)
+- [npm](https://www.npmjs.com/) (comes with Node.js)
+- [Ollama](https://ollama.com/) (to run the AI model locally)
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+---
 
-### `npm test`
+## Setup
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+### 1. Clone the repository
 
-### `npm run build`
+```bash
+git clone https://github.com/Adel13Lis/ethical_ai_game.git
+cd critical-state
+```
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+### 2. Install dependencies
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+```bash
+npm install
+```
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+### 3. Set up Ollama with glm-5:cloud
 
-### `npm run eject`
+**Step 1 — Install Ollama**
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+Go to [https://ollama.com](https://ollama.com) and download the installer for your operating system. Run it and follow the instructions.
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+**Step 2 — Pull the model**
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+Open a terminal and run:
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+```bash
+ollama pull glm-5:cloud
+```
 
-## Learn More
+This downloads the `glm-5:cloud` model. It may take a few minutes depending on your connection.
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+**Step 3 — Start the Ollama server**
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+```bash
+ollama serve
+```
 
-### Code Splitting
+Keep this terminal open. Ollama must be running in the background while you use the app. It listens on `http://localhost:11434` by default.
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+> **Note:** On some systems (macOS, Windows with the desktop app), Ollama starts automatically after installation and you may not need to run `ollama serve` manually.
 
-### Analyzing the Bundle Size
+---
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+## Run the app
 
-### Making a Progressive Web App
+Open a new terminal (keep Ollama running in the other one) and start the React app:
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+```bash
+npm start
+```
 
-### Advanced Configuration
+The app will open at [http://localhost:3000](http://localhost:3000) in your browser.
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
+---
 
-### Deployment
+## Troubleshooting
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+| Problem                  | Fix                                                                                         |
+| ------------------------ | ------------------------------------------------------------------------------------------- |
+| AI does not respond      | Make sure `ollama serve` is running and the model was pulled with `ollama pull glm-5:cloud` |
+| `npm install` fails      | Make sure Node.js is installed and you are inside the `critical-state` folder               |
+| Port 3000 already in use | Stop whatever is using port 3000, or press `Y` when React asks to use a different port      |
+| Ollama port conflict     | By default Ollama uses port 11434 — make sure nothing else is using it                      |
